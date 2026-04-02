@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterLocal — Study Abroad, Lived Like a Local</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F7F3ED;
+    --terracotta: #C1563A;
+    --terra-light: #F0D5CC;
+    --terra-dark: #7A2E18;
+    --forest: #2C5545;
+    --forest-light: #D4E8E0;
+    --charcoal: #1E1E1E;
+    --mid: #5A5A5A;
+    --light: #E8E2DA;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2.5rem; background: var(--cream); border-bottom: 1px solid var(--light); position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--terracotta); letter-spacing: -0.5px; }
+  .nav-cta { background: var(--terracotta); color: white; border: none; padding: 0.6rem 1.4rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--terra-dark); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; }
+  .hero-left { padding: 5rem 3rem 5rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1.5rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 4vw, 4rem); line-height: 1.1; color: var(--charcoal); margin-bottom: 1.5rem; }
+  h1 em { color: var(--terracotta); font-style: italic; }
+  .hero-sub { font-size: 1.05rem; color: var(--mid); line-height: 1.7; max-width: 440px; margin-bottom: 2.5rem; font-weight: 300; }
+  .cta-group { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--terracotta); color: white; border: none; padding: 0.85rem 2rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--terra-dark); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--charcoal); border: 1.5px solid var(--charcoal); padding: 0.85rem 2rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .btn-ghost:hover { background: var(--charcoal); color: white; }
+  .social-proof { margin-top: 3rem; display: flex; gap: 2rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--forest); }
+  .stat-label { font-size: 0.8rem; color: var(--mid); margin-top: 0.1rem; }
+  .hero-right { background: var(--forest); position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: flex-start; padding: 3rem; }
+  .hero-card { background: white; border-radius: 16px; padding: 1.5rem; max-width: 320px; position: relative; z-index: 2; }
+  .hero-card-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.75rem; }
+  .hero-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .hero-card p { font-size: 0.85rem; color: var(--mid); line-height: 1.6; margin-bottom: 1rem; }
+  .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tag { background: var(--forest-light); color: var(--forest); font-size: 0.72rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 100px; }
+  .circle-deco { position: absolute; width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); top: -80px; right: -80px; }
+  .circle-deco2 { position: absolute; width: 250px; height: 250px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.07); bottom: 60px; right: 80px; }
+  section { padding: 6rem 4rem; }
+  .section-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1rem; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.2; margin-bottom: 1.5rem; }
+  .how-it-works { background: white; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-top: 3rem; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--terra-light); line-height: 1; margin-bottom: 1rem; }
+  .step h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.9rem; color: var(--mid); line-height: 1.7; }
+  .for-who { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .audience-card { padding: 4rem; }
+  .audience-card.students { background: var(--forest); color: white; }
+  .audience-card.hosts { background: var(--terra-light); }
+  .audience-card.students .section-label { color: rgba(255,255,255,0.6); }
+  .audience-card.hosts .section-label { color: var(--terra-dark); }
+  .audience-card.students h2 { color: white; }
+  .audience-card.hosts h2 { color: var(--charcoal); }
+  .audience-card p { line-height: 1.8; margin-bottom: 1.5rem; }
+  .audience-card.students p { color: rgba(255,255,255,0.75); }
+  .audience-card.hosts p { color: var(--mid); }
+  .perks { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .perks li { font-size: 0.9rem; display: flex; gap: 0.75rem; align-items: flex-start; }
+  .perks li::before { content: "→"; color: var(--terracotta); flex-shrink: 0; margin-top: 0.1rem; }
+  .audience-card.students .perks li { color: rgba(255,255,255,0.85); }
+  .audience-card.students .perks li::before { color: #5DCAA5; }
+  .partners { background: var(--cream); text-align: center; padding: 4rem; }
+  .partner-logos { display: flex; gap: 3rem; justify-content: center; align-items: center; margin-top: 2rem; flex-wrap: wrap; }
+  .partner-pill { background: white; border: 1px solid var(--light); border-radius: 100px; padding: 0.6rem 1.5rem; font-size: 0.85rem; font-weight: 500; color: var(--mid); }
+  .signup { background: var(--charcoal); color: white; text-align: center; padding: 7rem 4rem; }
+  .signup h2 { color: white; max-width: 600px; margin: 0 auto 1rem; }
+  .signup p { color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; font-size: 0.95rem; }
+  .signup-form { display: flex; gap: 0.75rem; max-width: 460px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .signup-form input { flex: 1; min-width: 220px; padding: 0.85rem 1.25rem; border-radius: 100px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; }
+  .signup-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .signup-form input:focus { outline: none; border-color: var(--terracotta); }
+  .btn-terra { background: var(--terracotta); color: white; border: none; padding: 0.85rem 2rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .btn-terra:hover { background: var(--terra-dark); }
+  .confirm-msg { display: none; color: #5DCAA5; font-size: 0.9rem; margin-top: 1rem; }
+  footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.08); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  footer .logo { color: rgba(255,255,255,0.4); font-size: 1rem; }
+  footer p { color: rgba(255,255,255,0.25); font-size: 0.8rem; }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .steps { grid-template-columns: 1fr; }
+    .for-who { grid-template-columns: 1fr; }
+    section, nav { padding: 3rem 1.5rem; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .signup { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">InterLocal</div>
+  <button class="nav-cta" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Join the waitlist</button>
+</nav>
+
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <p class="eyebrow">Study abroad, reimagined</p>
+    <h1>Experience a city the way <em>locals</em> actually live it</h1>
+    <p class="hero-sub">InterLocal connects study abroad students with local hosts for authentic cultural experiences — cooking classes, neighborhood walks, and real connections you won't find in a guidebook.</p>
+    <div class="cta-group">
+      <button class="btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Get early access</button>
+      <button class="btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See how it works</button>
+    </div>
+    <div class="social-proof">
+      <div class="stat">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Partner programs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Cities at launch</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Locally led</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="circle-deco"></div>
+    <div class="circle-deco2"></div>
+    <div class="hero-card">
+      <div class="hero-card-label">Upcoming experience</div>
+      <h3>Sunday Market & Home Cooking in Oaxaca</h3>
+      <p>Explore the local mercado with Maria, then head back to her kitchen to cook mole from scratch.</p>
+      <div class="tags">
+        <span class="tag">Cooking</span>
+        <span class="tag">Cultural</span>
+        <span class="tag">Small group</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how">
+  <p class="section-label">How it works</p>
+  <h2>Simple for students.<br>Rewarding for locals.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Your program partners with us</h3>
+      <p>InterLocal integrates directly with study abroad providers like CIEE, embedding authentic local experiences into your program from day one.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Browse & book local experiences</h3>
+      <p>Students discover curated experiences hosted by vetted locals — cooking classes, neighborhood tours, day trips, and more. All small-group, all genuine.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Build real connections</h3>
+      <p>Ongoing community keeps the relationship going. Practice the language, make a friend, and get the city knowledge only a local can give you.</p>
+    </div>
+  </div>
+</section>
+
+<div class="for-who">
+  <div class="audience-card students">
+    <p class="section-label">For students</p>
+    <h2>More than a tourist experience</h2>
+    <p>You didn't go abroad to see the same sights as everyone else. InterLocal is how you actually get to know a place.</p>
+    <ul class="perks">
+      <li>Authentic, vetted local hosts in every city</li>
+      <li>Small-group experiences (never a tour bus)</li>
+      <li>Language practice in real-life settings</li>
+      <li>Ongoing community beyond the experience</li>
+    </ul>
+  </div>
+  <div class="audience-card hosts">
+    <p class="section-label">For local hosts</p>
+    <h2>Share your city. Earn doing it.</h2>
+    <p>You know things about your city that no guidebook covers. InterLocal lets you share that knowledge with curious international students.</p>
+    <ul class="perks">
+      <li>Earn money or gain professional experience</li>
+      <li>Practice your language skills naturally</li>
+      <li>Meet people from around the world</li>
+      <li>Flexible hosting on your own schedule</li>
+    </ul>
+  </div>
+</div>
+
+<div class="partners">
+  <p class="section-label">Program partners</p>
+  <h2 style="font-size:1.6rem;">Built to integrate with leading study abroad programs</h2>
+  <div class="partner-logos">
+    <span class="partner-pill">CIEE</span>
+    <span class="partner-pill">IES Abroad</span>
+    <span class="partner-pill">API Programs</span>
+    <span class="partner-pill">SIT Study Abroad</span>
+    <span class="partner-pill">Your program →</span>
+  </div>
+</div>
+
+<section class="signup" id="signup">
+  <p class="section-label" style="color:var(--terracotta);">Early access</p>
+  <h2>Be the first to experience it</h2>
+  <p>We're launching in select cities soon. Join the waitlist and we'll reach out when InterLocal comes to your program.</p>
+  <div class="signup-form">
+    <input type="email" id="email-input" placeholder="your@email.com" />
+    <button class="btn-terra" onclick="handleSignup()">Join waitlist</button>
+  </div>
+  <p class="confirm-msg" id="confirm">You're on the list — we'll be in touch soon!</p>
+</section>
+
+<footer>
+  <div class="logo">InterLocal</div>
+  <p>© 2025 InterLocal. All rights reserved.</p>
+</footer>
+
+<script>
+function handleSignup() {
+  var email = document.getElementById('email-input').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('email-input').style.borderColor = '#C1563A';
+    return;
+  }
+  document.getElementById('email-input').style.display = 'none';
+  document.querySelector('.btn-terra').style.display = 'none';
+  document.getElementById('confirm').style.display = 'block';
+}
+</script>
+</body>
+</html>
